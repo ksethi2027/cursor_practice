@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aesthetic To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-card" aria-label="Aesthetic To-Do List app">
+        <header class="card-header">
+          <h1>Aesthetic To-Do List</h1>
+          <p>Stay focused with a clean and calming task list.</p>
+        </header>
+
+        <div class="task-entry">
+          <label class="sr-only" for="taskInput">New task</label>
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Add a new task..."
+            autocomplete="off"
+            maxlength="120"
+          />
+          <button id="addTaskBtn" type="button">Add</button>
+        </div>
+
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        <p id="emptyState" class="empty-state">No tasks yet. Add one to begin.</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
