@@ -104,21 +104,26 @@
               <input id="keywordPrefsInput" type="text" placeholder="chicken, oats, yogurt" />
             </label>
             <label>
+              Historical purchases (comma-separated)
+              <input
+                id="historyInput"
+                type="text"
+                placeholder="whole wheat bread, eggs, greek yogurt"
+              />
+            </label>
+            <label>
               Preference strength
               <input id="prefWeightInput" type="range" min="0" max="100" value="45" />
             </label>
           </section>
 
-          <section class="panel" aria-label="Data source">
-            <h2>4) Grocery Data</h2>
+          <section class="panel" aria-label="Curated data source">
+            <h2>4) Grocery Dataset</h2>
             <p class="helper">
-              Upload your curated CSV (e.g. <code>cleaned_grocery.csv</code>) or run the optimizer
-              with the small built-in demo dataset.
+              This app uses the bundled curated table at <code>data/cleaned_grocery.csv</code>. End
+              users do not upload data.
             </p>
-            <label class="file-label">
-              <span>CSV file</span>
-              <input id="csvInput" type="file" accept=".csv,text/csv" />
-            </label>
+            <p id="datasetMetaText" class="helper">Dataset: loading...</p>
             <div class="actions">
               <button id="runOptimizerBtn" type="button">Generate Optimized Grocery List</button>
               <button id="clearResultsBtn" type="button" class="ghost">Clear Results</button>

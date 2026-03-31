@@ -1,3 +1,5 @@
+const DATASET_URL = "data/cleaned_grocery.csv";
+
 const ACTIVITY_MULTIPLIER = {
   sedentary: 1.2,
   light: 1.375,
@@ -17,215 +19,30 @@ const GOAL_PROTEIN_FACTOR = {
   muscle_gain: 2.1,
 };
 
-const DEMO_DATASET = [
-  {
-    id: "demo_oats",
-    name: "Rolled Oats",
-    store: "Generic",
-    category: "grains",
-    price: 4.49,
-    package_weight_g: 1000,
-    protein_g: 130,
-    fat_g: 70,
-    carbs_g: 670,
-    calories_kcal: 3890,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 1,
-    has_egg: 0,
+const GA_CONFIG = {
+  weekly: {
+    populationSize: 100,
+    generations: 130,
+    maxGenes: 90,
+    maxPerCategory: 6,
+    mutationRate: 0.05,
+    crossoverRate: 0.9,
+    elitismCount: 6,
   },
-  {
-    id: "demo_eggs",
-    name: "Large Eggs 12ct",
-    store: "Generic",
-    category: "protein",
-    price: 3.29,
-    package_weight_g: 600,
-    protein_g: 75,
-    fat_g: 60,
-    carbs_g: 6,
-    calories_kcal: 858,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 1,
+  monthly: {
+    populationSize: 130,
+    generations: 160,
+    maxGenes: 130,
+    maxPerCategory: 8,
+    mutationRate: 0.045,
+    crossoverRate: 0.9,
+    elitismCount: 8,
   },
-  {
-    id: "demo_rice",
-    name: "Brown Rice",
-    store: "Generic",
-    category: "grains",
-    price: 3.99,
-    package_weight_g: 907,
-    protein_g: 70,
-    fat_g: 20,
-    carbs_g: 690,
-    calories_kcal: 3320,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-  {
-    id: "demo_chicken",
-    name: "Chicken Breast",
-    store: "Generic",
-    category: "protein",
-    price: 8.99,
-    package_weight_g: 1000,
-    protein_g: 310,
-    fat_g: 40,
-    carbs_g: 0,
-    calories_kcal: 1650,
-    contains_nuts: 0,
-    is_vegetarian: 0,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-  {
-    id: "demo_tofu",
-    name: "Firm Tofu",
-    store: "Generic",
-    category: "protein",
-    price: 2.79,
-    package_weight_g: 396,
-    protein_g: 42,
-    fat_g: 24,
-    carbs_g: 9,
-    calories_kcal: 432,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-  {
-    id: "demo_greek_yogurt",
-    name: "Greek Yogurt",
-    store: "Generic",
-    category: "dairy",
-    price: 5.49,
-    package_weight_g: 907,
-    protein_g: 90,
-    fat_g: 20,
-    carbs_g: 45,
-    calories_kcal: 720,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 1,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-  {
-    id: "demo_peanut_butter",
-    name: "Peanut Butter",
-    store: "Generic",
-    category: "fats",
-    price: 3.79,
-    package_weight_g: 454,
-    protein_g: 100,
-    fat_g: 230,
-    carbs_g: 90,
-    calories_kcal: 2660,
-    contains_nuts: 1,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-  {
-    id: "demo_olive_oil",
-    name: "Olive Oil",
-    store: "Generic",
-    category: "fats",
-    price: 8.49,
-    package_weight_g: 500,
-    protein_g: 0,
-    fat_g: 500,
-    carbs_g: 0,
-    calories_kcal: 4420,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-  {
-    id: "demo_frozen_veg",
-    name: "Frozen Mixed Vegetables",
-    store: "Generic",
-    category: "produce",
-    price: 2.49,
-    package_weight_g: 680,
-    protein_g: 30,
-    fat_g: 6,
-    carbs_g: 115,
-    calories_kcal: 600,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-  {
-    id: "demo_bananas",
-    name: "Bananas",
-    store: "Generic",
-    category: "produce",
-    price: 2.99,
-    package_weight_g: 1200,
-    protein_g: 12,
-    fat_g: 4,
-    carbs_g: 276,
-    calories_kcal: 1068,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-  {
-    id: "demo_whole_wheat_bread",
-    name: "Whole Wheat Bread",
-    store: "Generic",
-    category: "bakery",
-    price: 2.99,
-    package_weight_g: 680,
-    protein_g: 88,
-    fat_g: 24,
-    carbs_g: 320,
-    calories_kcal: 1800,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 1,
-    has_egg: 0,
-  },
-  {
-    id: "demo_black_beans",
-    name: "Black Beans",
-    store: "Generic",
-    category: "protein",
-    price: 1.79,
-    package_weight_g: 425,
-    protein_g: 32,
-    fat_g: 3,
-    carbs_g: 82,
-    calories_kcal: 475,
-    contains_nuts: 0,
-    is_vegetarian: 1,
-    has_dairy: 0,
-    has_gluten: 0,
-    has_egg: 0,
-  },
-];
+};
 
 const state = {
-  items: [...DEMO_DATASET],
+  items: [],
+  datasetLoaded: false,
 };
 
 const elements = {
@@ -244,8 +61,9 @@ const elements = {
   egg: document.getElementById("eggInput"),
   categoryPrefs: document.getElementById("categoryPrefsInput"),
   keywordPrefs: document.getElementById("keywordPrefsInput"),
+  history: document.getElementById("historyInput"),
   prefWeight: document.getElementById("prefWeightInput"),
-  csvInput: document.getElementById("csvInput"),
+  datasetMetaText: document.getElementById("datasetMetaText"),
   runButton: document.getElementById("runOptimizerBtn"),
   clearButton: document.getElementById("clearResultsBtn"),
   status: document.getElementById("statusText"),
@@ -278,18 +96,15 @@ function tokenizeCsvLine(line) {
       i += 1;
       continue;
     }
-
     if (char === '"') {
       inQuotes = !inQuotes;
       continue;
     }
-
     if (char === "," && !inQuotes) {
       fields.push(token.trim());
       token = "";
       continue;
     }
-
     token += char;
   }
 
@@ -304,11 +119,11 @@ function parseGroceryCsv(csvText) {
     .filter(Boolean);
 
   if (lines.length < 2) {
-    throw new Error("CSV must include a header and at least one row.");
+    throw new Error("Bundled CSV must include a header and at least one row.");
   }
 
   const headers = tokenizeCsvLine(lines[0]);
-  const indexByHeader = Object.fromEntries(headers.map((h, index) => [h, index]));
+  const indexByHeader = Object.fromEntries(headers.map((header, index) => [header, index]));
   const requiredHeaders = [
     "id",
     "name",
@@ -327,9 +142,9 @@ function parseGroceryCsv(csvText) {
     "has_egg",
   ];
 
-  const missing = requiredHeaders.filter((header) => indexByHeader[header] === undefined);
-  if (missing.length > 0) {
-    throw new Error(`CSV missing required columns: ${missing.join(", ")}`);
+  const missingHeaders = requiredHeaders.filter((header) => indexByHeader[header] === undefined);
+  if (missingHeaders.length > 0) {
+    throw new Error(`Dataset missing required columns: ${missingHeaders.join(", ")}`);
   }
 
   const parsedItems = [];
@@ -360,10 +175,41 @@ function parseGroceryCsv(csvText) {
   }
 
   if (parsedItems.length === 0) {
-    throw new Error("No valid grocery rows found in CSV.");
+    throw new Error("Bundled CSV has no valid grocery rows.");
+  }
+  return parsedItems;
+}
+
+async function ensureDatasetLoaded() {
+  if (state.datasetLoaded) return;
+  setStatus("Loading bundled grocery dataset...", "neutral");
+
+  let response;
+  try {
+    response = await fetch(DATASET_URL, { cache: "no-store" });
+  } catch {
+    throw new Error(
+      "Failed to fetch bundled dataset. Serve this project over HTTP (not file://) so fetch can load data/cleaned_grocery.csv."
+    );
   }
 
-  return parsedItems;
+  if (!response.ok) {
+    throw new Error(`Could not load bundled dataset (${response.status} ${response.statusText}).`);
+  }
+
+  const csvText = await response.text();
+  state.items = parseGroceryCsv(csvText);
+  state.datasetLoaded = true;
+  elements.datasetMetaText.textContent = `Dataset: ${state.items.length} items loaded from data/cleaned_grocery.csv`;
+  setStatus("Bundled dataset ready.", "success");
+}
+
+function splitTokens(value) {
+  return value
+    .toLowerCase()
+    .split(",")
+    .map((token) => token.trim())
+    .filter(Boolean);
 }
 
 function getUserInputs() {
@@ -373,21 +219,9 @@ function getUserInputs() {
   const sex = elements.sex.value;
   const activity = elements.activity.value;
   const goal = elements.goal.value;
-  const budget = toNumber(elements.budget.value, 100);
+  const budget = toNumber(elements.budget.value, 120);
   const period = elements.period.value;
   const preferenceWeight = toNumber(elements.prefWeight.value, 45) / 100;
-
-  const categoryPrefs = elements.categoryPrefs.value
-    .toLowerCase()
-    .split(",")
-    .map((token) => token.trim())
-    .filter(Boolean);
-
-  const keywordPrefs = elements.keywordPrefs.value
-    .toLowerCase()
-    .split(",")
-    .map((token) => token.trim())
-    .filter(Boolean);
 
   return {
     age,
@@ -399,8 +233,9 @@ function getUserInputs() {
     budget,
     period,
     preferenceWeight,
-    categoryPrefs,
-    keywordPrefs,
+    categoryPrefs: splitTokens(elements.categoryPrefs.value),
+    keywordPrefs: splitTokens(elements.keywordPrefs.value),
+    historyTokens: splitTokens(elements.history.value),
     vegetarianOnly: elements.vegetarian.checked,
     excludeNuts: elements.nuts.checked,
     excludeDairy: elements.dairy.checked,
@@ -412,7 +247,6 @@ function getUserInputs() {
 function calculateNutritionTargets(inputs) {
   const { sex, weightKg, heightCm, age, activity, goal, period } = inputs;
   let bmr;
-
   if (sex === "male") {
     bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
   } else if (sex === "female") {
@@ -449,49 +283,117 @@ function applyDietaryFilters(items, inputs) {
 }
 
 function preferenceMatchScore(item, inputs) {
-  const itemName = item.name.toLowerCase();
-  const itemCategory = item.category.toLowerCase();
-
+  const name = item.name.toLowerCase();
+  const category = item.category.toLowerCase();
   let score = 0;
-  for (const categoryToken of inputs.categoryPrefs) {
-    if (itemCategory.includes(categoryToken)) score += 1;
+
+  for (const token of inputs.categoryPrefs) {
+    if (category.includes(token)) score += 1.1;
   }
-  for (const keywordToken of inputs.keywordPrefs) {
-    if (itemName.includes(keywordToken)) score += 1;
+  for (const token of inputs.keywordPrefs) {
+    if (name.includes(token)) score += 1.3;
+  }
+  for (const token of inputs.historyTokens) {
+    if (name.includes(token) || category.includes(token)) score += 2.1;
   }
   return score;
 }
 
 function quantityCap(item, period) {
   const periodFactor = period === "monthly" ? 2.8 : 1;
-  if (item.package_weight_g >= 1500) return Math.max(1, Math.round(2 * periodFactor));
-  if (item.package_weight_g >= 900) return Math.max(2, Math.round(3 * periodFactor));
-  return Math.max(2, Math.round(5 * periodFactor));
+  let cap;
+  if (item.price < 2) cap = 8;
+  else if (item.price < 5) cap = 6;
+  else if (item.price < 9) cap = 4;
+  else cap = 3;
+
+  if (item.package_weight_g > 1400) cap -= 1;
+  return Math.max(1, Math.min(30, Math.round(cap * periodFactor)));
 }
 
-function calculateTotals(solution) {
-  return solution.reduce(
-    (totals, row) => {
-      totals.cost += row.item.price * row.qty;
-      totals.calories_kcal += row.item.calories_kcal * row.qty;
-      totals.protein_g += row.item.protein_g * row.qty;
-      totals.fat_g += row.item.fat_g * row.qty;
-      totals.carbs_g += row.item.carbs_g * row.qty;
-      totals.preferenceScore += row.prefScore * row.qty;
-      return totals;
-    },
-    {
-      cost: 0,
-      calories_kcal: 0,
-      protein_g: 0,
-      fat_g: 0,
-      carbs_g: 0,
-      preferenceScore: 0,
+function buildCandidatePool(items, targets, inputs) {
+  const gaProfile = GA_CONFIG[inputs.period] ?? GA_CONFIG.weekly;
+  const weighted = items
+    .map((item) => {
+      const prefScore = preferenceMatchScore(item, inputs);
+      const safePrice = Math.max(item.price, 0.01);
+      const proteinDensity = item.protein_g / safePrice / targets.protein_g;
+      const calorieDensity = item.calories_kcal / safePrice / targets.calories_kcal;
+      const carbDensity = item.carbs_g / safePrice / targets.carbs_g;
+      const fatDensity = item.fat_g / safePrice / targets.fat_g;
+      const nutritionScore = proteinDensity * 0.4 + calorieDensity * 0.25 + carbDensity * 0.2 + fatDensity * 0.15;
+
+      return {
+        item,
+        prefScore,
+        rankScore: nutritionScore + prefScore * (0.2 + inputs.preferenceWeight * 0.6),
+      };
+    })
+    .sort((a, b) => b.rankScore - a.rankScore);
+
+  const perCategoryLimit = gaProfile.maxPerCategory;
+  const selected = [];
+  const categoryCounts = new Map();
+  for (const entry of weighted) {
+    const currentCount = categoryCounts.get(entry.item.category) ?? 0;
+    if (currentCount >= perCategoryLimit) continue;
+    selected.push(entry);
+    categoryCounts.set(entry.item.category, currentCount + 1);
+    if (selected.length >= gaProfile.maxGenes) break;
+  }
+
+  if (selected.length < gaProfile.maxGenes) {
+    const selectedIds = new Set(selected.map((entry) => entry.item.id));
+    for (const entry of weighted) {
+      if (selected.length >= gaProfile.maxGenes) break;
+      if (selectedIds.has(entry.item.id)) continue;
+      selected.push(entry);
+      selectedIds.add(entry.item.id);
     }
-  );
+  }
+
+  return selected.map((entry) => ({
+    ...entry,
+    maxQty: quantityCap(entry.item, inputs.period),
+  }));
 }
 
-function computeFitness(totals, targets, budget, preferenceWeight) {
+function createEmptyTotals() {
+  return {
+    cost: 0,
+    calories_kcal: 0,
+    protein_g: 0,
+    fat_g: 0,
+    carbs_g: 0,
+    preferenceScore: 0,
+    uniqueItems: 0,
+    categoryCount: 0,
+  };
+}
+
+function evaluateChromosome(chromosome, genes, targets, inputs) {
+  const totals = createEmptyTotals();
+  const categories = new Set();
+  let quantitySum = 0;
+
+  for (let i = 0; i < genes.length; i += 1) {
+    const qty = chromosome[i];
+    if (qty <= 0) continue;
+    quantitySum += qty;
+    const gene = genes[i];
+    const { item } = gene;
+    totals.uniqueItems += 1;
+    categories.add(item.category);
+    totals.cost += item.price * qty;
+    totals.calories_kcal += item.calories_kcal * qty;
+    totals.protein_g += item.protein_g * qty;
+    totals.fat_g += item.fat_g * qty;
+    totals.carbs_g += item.carbs_g * qty;
+    totals.preferenceScore += gene.prefScore * qty;
+  }
+
+  totals.categoryCount = categories.size;
+
   const deficits =
     Math.max(0, targets.calories_kcal - totals.calories_kcal) / targets.calories_kcal +
     Math.max(0, targets.protein_g - totals.protein_g) / targets.protein_g +
@@ -499,106 +401,239 @@ function computeFitness(totals, targets, budget, preferenceWeight) {
     Math.max(0, targets.carbs_g - totals.carbs_g) / targets.carbs_g;
 
   const overshoot =
-    Math.max(0, totals.calories_kcal - targets.calories_kcal * 1.25) / targets.calories_kcal +
-    Math.max(0, totals.protein_g - targets.protein_g * 1.4) / targets.protein_g +
-    Math.max(0, totals.fat_g - targets.fat_g * 1.4) / targets.fat_g +
-    Math.max(0, totals.carbs_g - targets.carbs_g * 1.4) / targets.carbs_g;
+    Math.max(0, totals.calories_kcal - targets.calories_kcal * 1.28) / targets.calories_kcal +
+    Math.max(0, totals.protein_g - targets.protein_g * 1.45) / targets.protein_g +
+    Math.max(0, totals.fat_g - targets.fat_g * 1.45) / targets.fat_g +
+    Math.max(0, totals.carbs_g - targets.carbs_g * 1.45) / targets.carbs_g;
 
-  const budgetPenalty = totals.cost > budget ? ((totals.cost - budget) / budget) * 8 : 0;
-  const prefReward = (totals.preferenceScore / 60) * preferenceWeight;
-  return deficits * 7 + overshoot * 1.5 + budgetPenalty - prefReward;
+  const budgetOverflow = Math.max(0, totals.cost - inputs.budget) / inputs.budget;
+  const budgetPenalty = budgetOverflow > 0 ? budgetOverflow * 16 + budgetOverflow * budgetOverflow * 30 : 0;
+
+  const veryLowCoveragePenalty = totals.calories_kcal < targets.calories_kcal * 0.55 ? 9 : 0;
+  const sparsityPenalty = Math.max(0, totals.uniqueItems - 20) * 0.04;
+  const preferenceReward = totals.preferenceScore * (0.01 + 0.035 * inputs.preferenceWeight);
+  const diversityReward = totals.categoryCount * 0.04;
+
+  const fitness =
+    deficits * 10 +
+    overshoot * 2.4 +
+    budgetPenalty +
+    veryLowCoveragePenalty +
+    sparsityPenalty -
+    preferenceReward -
+    diversityReward;
+
+  return {
+    fitness,
+    totals,
+    quantitySum,
+  };
 }
 
-function buildCandidatePool(items, targets, inputs) {
-  const weighted = items
-    .map((item) => {
-      const prefScore = preferenceMatchScore(item, inputs);
-      const calorieTerm = item.calories_kcal / Math.max(item.price, 0.01) / targets.calories_kcal;
-      const proteinTerm = item.protein_g / Math.max(item.price, 0.01) / targets.protein_g;
-      const fatTerm = item.fat_g / Math.max(item.price, 0.01) / targets.fat_g;
-      const carbTerm = item.carbs_g / Math.max(item.price, 0.01) / targets.carbs_g;
-      const nutritionDensity = calorieTerm * 0.25 + proteinTerm * 0.35 + fatTerm * 0.15 + carbTerm * 0.25;
-      const score = nutritionDensity + prefScore * (0.06 + inputs.preferenceWeight * 0.09);
-
-      return {
-        item,
-        prefScore,
-        score,
-      };
-    })
-    .sort((a, b) => b.score - a.score);
-
-  const poolSize = Math.min(500, weighted.length);
-  return weighted.slice(0, poolSize);
+function randomInt(minInclusive, maxInclusive) {
+  return Math.floor(Math.random() * (maxInclusive - minInclusive + 1)) + minInclusive;
 }
 
-function optimizeGroceryList(items, inputs, targets) {
-  const filtered = applyDietaryFilters(items, inputs);
+function createRandomChromosome(genes) {
+  const chromosome = new Array(genes.length).fill(0);
+  for (let i = 0; i < genes.length; i += 1) {
+    const maxQty = genes[i].maxQty;
+    const pick = Math.random();
+    if (pick < 0.78) {
+      chromosome[i] = 0;
+    } else if (pick < 0.93) {
+      chromosome[i] = randomInt(1, Math.max(1, Math.floor(maxQty / 2)));
+    } else {
+      chromosome[i] = randomInt(1, maxQty);
+    }
+  }
+  return chromosome;
+}
+
+function createGreedyChromosome(genes, targets, inputs) {
+  const chromosome = new Array(genes.length).fill(0);
+  let runningCost = 0;
+  for (let i = 0; i < genes.length; i += 1) {
+    const gene = genes[i];
+    if (runningCost + gene.item.price > inputs.budget * 0.98) continue;
+    const qty = Math.max(1, Math.min(gene.maxQty, Math.round((targets.calories_kcal * 0.03) / gene.item.calories_kcal)));
+    chromosome[i] = qty;
+    runningCost += qty * gene.item.price;
+    if (runningCost > inputs.budget * 0.9) break;
+  }
+  return chromosome;
+}
+
+function repairChromosomeBudget(chromosome, genes, budget) {
+  let totalCost = 0;
+  for (let i = 0; i < genes.length; i += 1) {
+    totalCost += genes[i].item.price * chromosome[i];
+  }
+
+  const budgetCeiling = budget * 1.22;
+  let guard = 0;
+  while (totalCost > budgetCeiling && guard < 800) {
+    guard += 1;
+    const activeIndexes = [];
+    for (let i = 0; i < chromosome.length; i += 1) {
+      if (chromosome[i] > 0) activeIndexes.push(i);
+    }
+    if (activeIndexes.length === 0) break;
+    activeIndexes.sort((a, b) => genes[b].item.price - genes[a].item.price);
+    const chosen = activeIndexes[Math.floor(Math.random() * Math.min(6, activeIndexes.length))];
+    chromosome[chosen] -= 1;
+    totalCost -= genes[chosen].item.price;
+  }
+}
+
+function tournamentSelect(population, evaluations, tournamentSize) {
+  let bestIndex = randomInt(0, population.length - 1);
+  for (let i = 1; i < tournamentSize; i += 1) {
+    const challenger = randomInt(0, population.length - 1);
+    if (evaluations[challenger].fitness < evaluations[bestIndex].fitness) {
+      bestIndex = challenger;
+    }
+  }
+  return population[bestIndex];
+}
+
+function crossover(parentA, parentB, crossoverRate) {
+  const length = parentA.length;
+  if (Math.random() > crossoverRate || length < 2) {
+    return [parentA.slice(), parentB.slice()];
+  }
+
+  const cutPoint = randomInt(1, length - 1);
+  const childA = new Array(length);
+  const childB = new Array(length);
+  for (let i = 0; i < length; i += 1) {
+    if (i < cutPoint) {
+      childA[i] = parentA[i];
+      childB[i] = parentB[i];
+    } else {
+      childA[i] = parentB[i];
+      childB[i] = parentA[i];
+    }
+  }
+  return [childA, childB];
+}
+
+function mutate(chromosome, genes, mutationRate) {
+  for (let i = 0; i < chromosome.length; i += 1) {
+    if (Math.random() >= mutationRate) continue;
+    const direction = Math.random();
+    if (direction < 0.34) {
+      chromosome[i] = Math.max(0, chromosome[i] - 1);
+    } else if (direction < 0.68) {
+      chromosome[i] = Math.min(genes[i].maxQty, chromosome[i] + 1);
+    } else {
+      chromosome[i] = randomInt(0, genes[i].maxQty);
+    }
+  }
+}
+
+function chromosomeToSelectedRows(chromosome, genes) {
+  const rows = [];
+  for (let i = 0; i < chromosome.length; i += 1) {
+    const qty = chromosome[i];
+    if (qty <= 0) continue;
+    rows.push({
+      item: genes[i].item,
+      qty,
+      prefScore: genes[i].prefScore,
+    });
+  }
+  rows.sort((a, b) => b.item.price * b.qty - a.item.price * a.qty);
+  return rows;
+}
+
+async function runGeneticOptimization(allItems, inputs, targets) {
+  const filtered = applyDietaryFilters(allItems, inputs);
   if (filtered.length === 0) {
     throw new Error("No grocery items remain after applying dietary restrictions.");
   }
 
-  const candidates = buildCandidatePool(filtered, targets, inputs);
-  const solution = candidates.map((entry) => ({ ...entry, qty: 0 }));
-  let totals = calculateTotals(solution);
-  let currentFitness = computeFitness(totals, targets, inputs.budget, inputs.preferenceWeight);
+  const genes = buildCandidatePool(filtered, targets, inputs);
+  if (genes.length === 0) {
+    throw new Error("No candidate items available for optimization.");
+  }
 
-  const maxIterations = 550;
-  for (let step = 0; step < maxIterations; step += 1) {
-    let bestIndex = -1;
-    let bestFitness = currentFitness;
+  const profile = GA_CONFIG[inputs.period] ?? GA_CONFIG.weekly;
+  const population = [];
+  population.push(createGreedyChromosome(genes, targets, inputs));
+  for (let i = 1; i < profile.populationSize; i += 1) {
+    population.push(createRandomChromosome(genes));
+  }
+  for (const chromosome of population) {
+    repairChromosomeBudget(chromosome, genes, inputs.budget);
+  }
 
-    for (let idx = 0; idx < solution.length; idx += 1) {
-      const row = solution[idx];
-      const maxQty = quantityCap(row.item, inputs.period);
-      if (row.qty >= maxQty) continue;
-      if (totals.cost + row.item.price > inputs.budget * 1.03) continue;
+  let evaluations = population.map((chromosome) => evaluateChromosome(chromosome, genes, targets, inputs));
+  let bestIndex = 0;
+  for (let i = 1; i < evaluations.length; i += 1) {
+    if (evaluations[i].fitness < evaluations[bestIndex].fitness) bestIndex = i;
+  }
 
-      row.qty += 1;
-      const nextTotals = calculateTotals(solution);
-      const nextFitness = computeFitness(nextTotals, targets, inputs.budget, inputs.preferenceWeight);
-      row.qty -= 1;
+  let bestChromosome = population[bestIndex].slice();
+  let bestEvaluation = evaluations[bestIndex];
+  const tournamentSize = 4;
 
-      if (nextFitness + 1e-6 < bestFitness) {
-        bestFitness = nextFitness;
-        bestIndex = idx;
+  for (let generation = 0; generation < profile.generations; generation += 1) {
+    if (generation % 20 === 0) {
+      setStatus(`Running genetic optimizer... generation ${generation + 1}/${profile.generations}`, "neutral");
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+
+    const ranked = evaluations
+      .map((evaluation, index) => ({ index, fitness: evaluation.fitness }))
+      .sort((a, b) => a.fitness - b.fitness);
+
+    const nextPopulation = [];
+    for (let i = 0; i < profile.elitismCount; i += 1) {
+      nextPopulation.push(population[ranked[i].index].slice());
+    }
+
+    while (nextPopulation.length < profile.populationSize) {
+      const parentA = tournamentSelect(population, evaluations, tournamentSize);
+      const parentB = tournamentSelect(population, evaluations, tournamentSize);
+      const [childA, childB] = crossover(parentA, parentB, profile.crossoverRate);
+      mutate(childA, genes, profile.mutationRate);
+      mutate(childB, genes, profile.mutationRate);
+      repairChromosomeBudget(childA, genes, inputs.budget);
+      repairChromosomeBudget(childB, genes, inputs.budget);
+      nextPopulation.push(childA);
+      if (nextPopulation.length < profile.populationSize) {
+        nextPopulation.push(childB);
       }
     }
 
-    if (bestIndex === -1) break;
-    solution[bestIndex].qty += 1;
-    totals = calculateTotals(solution);
-    currentFitness = bestFitness;
-  }
+    for (let i = 0; i < population.length; i += 1) {
+      population[i] = nextPopulation[i];
+    }
+    evaluations = population.map((chromosome) => evaluateChromosome(chromosome, genes, targets, inputs));
 
-  // Small pruning pass to reduce unnecessary items.
-  for (let idx = 0; idx < solution.length; idx += 1) {
-    const row = solution[idx];
-    while (row.qty > 0) {
-      row.qty -= 1;
-      const nextTotals = calculateTotals(solution);
-      const nextFitness = computeFitness(nextTotals, targets, inputs.budget, inputs.preferenceWeight);
-      if (nextFitness <= currentFitness + 0.01) {
-        totals = nextTotals;
-        currentFitness = nextFitness;
-      } else {
-        row.qty += 1;
-        break;
-      }
+    let generationBest = 0;
+    for (let i = 1; i < evaluations.length; i += 1) {
+      if (evaluations[i].fitness < evaluations[generationBest].fitness) generationBest = i;
+    }
+    if (evaluations[generationBest].fitness < bestEvaluation.fitness) {
+      bestChromosome = population[generationBest].slice();
+      bestEvaluation = evaluations[generationBest];
     }
   }
-
-  const selected = solution
-    .filter((row) => row.qty > 0)
-    .sort((a, b) => b.item.price * b.qty - a.item.price * a.qty);
 
   return {
-    selected,
-    totals,
+    selected: chromosomeToSelectedRows(bestChromosome, genes),
+    totals: bestEvaluation.totals,
     targets,
     filteredCount: filtered.length,
-    candidatePoolCount: candidates.length,
-    fitness: currentFitness,
+    candidatePoolCount: genes.length,
+    fitness: bestEvaluation.fitness,
+    gaDiagnostics: {
+      populationSize: profile.populationSize,
+      generations: profile.generations,
+      geneCount: genes.length,
+    },
   };
 }
 
@@ -617,7 +652,9 @@ function renderSummary(result, inputs) {
       <div><strong>Protein:</strong> ${macro(result.totals.protein_g, result.targets.protein_g)} g</div>
       <div><strong>Fat:</strong> ${macro(result.totals.fat_g, result.targets.fat_g)} g</div>
       <div><strong>Carbs:</strong> ${macro(result.totals.carbs_g, result.targets.carbs_g)} g</div>
-      <div><strong>Candidate items:</strong> ${result.candidatePoolCount} (filtered from ${result.filteredCount})</div>
+      <div><strong>Filtered items:</strong> ${result.filteredCount} (${result.candidatePoolCount} genes)</div>
+      <div><strong>GA run:</strong> pop ${result.gaDiagnostics.populationSize}, gen ${result.gaDiagnostics.generations}</div>
+      <div><strong>Best fitness:</strong> ${result.fitness.toFixed(4)}</div>
     </div>
   `;
 }
@@ -625,8 +662,8 @@ function renderSummary(result, inputs) {
 function renderResultTable(selectedRows) {
   elements.resultBody.innerHTML = "";
   for (const row of selectedRows) {
-    const tr = document.createElement("tr");
     const subtotal = row.item.price * row.qty;
+    const tr = document.createElement("tr");
     tr.innerHTML = `
       <td>${row.item.name}</td>
       <td>${row.item.store}</td>
@@ -653,38 +690,22 @@ function clearResults(options = {}) {
   elements.resultBody.innerHTML = "";
   renderEmptyState(true);
   if (!keepStatus) {
-    setStatus("Results cleared. Ready.", "neutral");
+    setStatus("Ready.", "neutral");
   }
-}
-
-async function loadCsvFromInput() {
-  const file = elements.csvInput.files?.[0];
-  if (!file) {
-    state.items = [...DEMO_DATASET];
-    setStatus("Using built-in demo dataset.", "neutral");
-    return;
-  }
-
-  const csvText = await file.text();
-  state.items = parseGroceryCsv(csvText);
-  setStatus(`Loaded ${state.items.length} grocery items from ${file.name}.`, "success");
 }
 
 async function runOptimizer() {
   try {
-    setStatus("Loading data and running optimizer...", "neutral");
-    await loadCsvFromInput();
-
+    await ensureDatasetLoaded();
     const inputs = getUserInputs();
     if (inputs.budget <= 0) {
       throw new Error("Budget must be greater than zero.");
     }
-
     const targets = calculateNutritionTargets(inputs);
-    const result = optimizeGroceryList(state.items, inputs, targets);
+    const result = await runGeneticOptimization(state.items, inputs, targets);
 
     if (result.selected.length === 0) {
-      throw new Error("Optimizer could not find a suitable grocery list under current constraints.");
+      throw new Error("Genetic algorithm did not find a feasible grocery list with current constraints.");
     }
 
     renderSummary(result, inputs);
@@ -692,7 +713,7 @@ async function runOptimizer() {
     renderEmptyState(false);
     setStatus(`Optimization complete. ${result.selected.length} items recommended.`, "success");
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unexpected error while optimizing.";
+    const message = error instanceof Error ? error.message : "Unexpected optimization error.";
     clearResults({ keepStatus: true });
     setStatus(message, "error");
   }
@@ -703,9 +724,16 @@ function attachEvents() {
   elements.clearButton.addEventListener("click", clearResults);
 }
 
-function init() {
+async function init() {
   attachEvents();
   clearResults();
+  try {
+    await ensureDatasetLoaded();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Could not initialize dataset.";
+    setStatus(message, "error");
+    elements.datasetMetaText.textContent = "Dataset: load failed";
+  }
 }
 
 init();

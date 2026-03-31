@@ -30,9 +30,8 @@ id,name,store,category,price,package_weight_g,protein_g,fat_g,carbs_g,calories_k
 
 - All nutrient values are interpreted at the package level.
 - Binary dietary flags use `1` for true and `0` for false.
-- The uploaded `cleaned_grocery.csv` is compatible with this schema.
-
-If no CSV is uploaded, the app runs on a small built-in demo dataset.
+- The repository bundles the curated dataset at `data/cleaned_grocery.csv`.
+- End users do **not** upload their own CSV.
 
 ## How it works
 
@@ -46,19 +45,25 @@ If no CSV is uploaded, the app runs on a small built-in demo dataset.
 
 3. **Candidate pool ranking**
    - Scores items by nutrition-per-dollar and preference matches.
-   - Keeps top candidates for optimization.
+   - Keeps top candidates as GA genes (search space reduction).
 
-4. **Heuristic optimization loop**
-   - Greedily adds units that improve fitness until no beneficial move remains.
-   - Runs a small pruning pass to remove unnecessary units.
+4. **Genetic algorithm optimization loop**
+   - Chromosome: vector of integer quantities for candidate grocery items.
+   - Fitness: nutrition target satisfaction + budget penalty + preference/history reward.
+   - Evolution: elitism + tournament selection + one-point crossover + mutation + budget repair.
 
 ## Run locally
 
-This is a static browser app.
+This is a static browser app that fetches bundled CSV data.
 
-1. Open `index.html` in a browser, or serve `/workspace` with any static file server.
+1. Serve `/workspace` with a static server (required for `fetch`):
+   ```bash
+   cd /workspace
+   python3 -m http.server 8080
+   ```
+2. Open `http://localhost:8080`.
 2. Fill out profile, budget, constraints, and preference fields.
-3. Upload `cleaned_grocery.csv` (optional but recommended).
+3. Optionally add historical purchase keywords (comma-separated).
 4. Click **Generate Optimized Grocery List**.
 
 ## Output
@@ -68,10 +73,10 @@ The UI returns:
 - recommended grocery items with integer quantities,
 - per-item and total cost,
 - calories and macro totals versus computed targets,
-- candidate pool diagnostics.
+- candidate pool diagnostics and GA run metadata.
 
 ## Notes and limitations
 
-- This is a practical heuristic optimizer, not an exact global optimum solver.
+- This is a constrained evolutionary optimizer, not an exact global optimum solver.
 - Real grocery behavior (brand loyalty, stockouts, coupons, changing prices) is simplified.
-- Preference modeling is currently keyword/category based; richer purchase-history modeling can be added later.
+- Preference modeling uses category, keyword, and historical token matching; richer purchase-history modeling can be added later.
